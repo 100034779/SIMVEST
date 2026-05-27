@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-Money Finance Market</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="login-screen" class="login-screen">
+      <div class="login-panel">
+        <div>
+          <p class="eyebrow">Fake Market Simulator</p>
+          <h1>Non-Money Finance Market</h1>
+          <p class="muted">Create a local account, deposit fake money, and test investing decisions in a random market.</p>
+        </div>
+
+        <form id="login-form" class="login-form">
+          <label>
+            Username
+            <input id="username" type="text" autocomplete="username" maxlength="24" required>
+          </label>
+          <label>
+            Password
+            <input id="password" type="password" autocomplete="current-password" minlength="3" required>
+          </label>
+          <div class="login-actions">
+            <button type="submit" data-mode="login">Log In</button>
+            <button type="button" id="create-account" class="secondary">Create Account</button>
+          </div>
+          <p id="login-message" class="message"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="market-screen" class="market-screen hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Signed in as <span id="active-user"></span></p>
+          <h1>Non-Money Finance Market</h1>
+        </div>
+        <button id="logout-button" class="secondary">Log Out</button>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat">
+          <span>Day</span>
+          <strong id="day-stat">1</strong>
+        </article>
+        <article class="stat">
+          <span>Cash</span>
+          <strong id="cash-stat">$0.00</strong>
+        </article>
+        <article class="stat">
+          <span>Invested</span>
+          <strong id="invested-stat">$0.00</strong>
+        </article>
+        <article class="stat">
+          <span>Net Worth</span>
+          <strong id="net-worth-stat">$0.00</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="market-panel">
+          <div class="section-heading">
+            <h2>Market</h2>
+            <button id="next-day-button">Next Market Day</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Change</th>
+                  <th>Trend</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="market-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="controls">
+            <h2>Trade</h2>
+            <label>
+              Stock
+              <select id="stock-select"></select>
+            </label>
+            <label>
+              Shares
+              <input id="shares-input" type="number" min="1" value="1">
+            </label>
+            <div class="button-row">
+              <button id="buy-button">Buy</button>
+              <button id="sell-button" class="secondary">Sell</button>
+            </div>
+            <label>
+              Deposit Fake Money
+              <input id="deposit-input" type="number" min="0.01" step="0.01" placeholder="1000">
+            </label>
+            <button id="deposit-button">Deposit</button>
+          </div>
+
+          <div class="chart-panel">
+            <div class="section-heading">
+              <h2>Price Chart</h2>
+              <span id="chart-label"></span>
+            </div>
+            <canvas id="price-chart" width="560" height="340"></canvas>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="portfolio-panel">
+          <h2>Portfolio</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Name</th>
+                  <th>Shares</th>
+                  <th>Price</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="portfolio-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="news-panel">
+          <h2>Market News</h2>
+          <pre id="news-log">Welcome. Deposit fake money, buy shares, then advance the market.</pre>
+        </div>
+
+        <div class="tutorial-panel">
+          <h2>Tutorial</h2>
+          <ol>
+            <li>Create an account or log in.</li>
+            <li>Deposit fake money.</li>
+            <li>Select a stock and number of shares.</li>
+            <li>Buy, sell, and advance market days.</li>
+            <li>Watch the graph and portfolio update.</li>
+          </ol>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+day=1
+cash=0.0
+stock=TECH,100.0,0.0
+stock=FOOD,45.0,0.0
+stock=GAME,70.0,0.0
+stock=BANK,120.0,0.0
+stock=MOON,25.0,0.0
+stock=ECO,60.0,0.0
